@@ -1,0 +1,6 @@
+{
+  "name": "HINA — Little Wardrobe",
+  "description": "HINA little wardrobe: an interactive rail of soft children's clothing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

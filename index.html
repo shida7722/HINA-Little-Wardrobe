@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HINA — Atelier Little Wardrobe</title>
+  <meta name="description" content="HINA atelier little wardrobe: an interactive garment rail of natural children's clothing.">
+  <meta property="og:title" content="HINA — Atelier Little Wardrobe">
+  <meta property="og:description" content="HINA atelier little wardrobe: an interactive garment rail of natural children's clothing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:,">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('pre');
+    }
+  </script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+
+  <nav id="nav" aria-label="Primary navigation">
+    <a href="./" class="nav-logo">HINA</a>
+    <div class="nav-links">
+      <a href="#clothing" class="nav-link active">CLOTHING</a>
+      <button type="button" class="nav-link" data-open-overlay="atelier" data-section="accessory">ACCESSORY</button>
+      <button type="button" class="nav-link" data-open-overlay="atelier" data-section="journal">JOURNAL</button>
+      <button type="button" class="nav-link" data-open-overlay="atelier" data-section="about">ABOUT</button>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="nav-action" id="search-open-btn">SEARCH</button>
+      <button type="button" class="nav-menu-btn" id="menu-open-btn" aria-label="Open collection index">
+        <span>MENU</span>
+        <span class="nav-burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <div id="stage">
+      <div id="frame">
+        <svg id="rail-svg" viewBox="0 0 1440 900" aria-hidden="true">
+          <defs>
+            <linearGradient id="rail-grad" x1="656" y1="205" x2="646" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFDF7"/>
+              <stop offset="52%" stop-color="#E5D6B8"/>
+              <stop offset="100%" stop-color="#AC9164"/>
+            </linearGradient>
+            <radialGradient id="finial-grad" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFFBF0"/>
+              <stop offset="60%" stop-color="#D7BE92"/>
+              <stop offset="100%" stop-color="#9A7D50"/>
+            </radialGradient>
+          </defs>
+          <polygon id="rail-tube" fill="url(#rail-grad)" points="250,-55.28 1062,471.61 1065,477.01 250,-37.28"/>
+          <circle cx="1064" cy="474.3" r="4.2" fill="url(#finial-grad)"/>
+        </svg>
+
+        <div id="shadow" aria-hidden="true"></div>
+        <div id="garments" aria-hidden="true"></div>
+
+        <div id="ui">
+          <div id="left-index">
+            <span id="idx-num">01</span>
+            <div id="idx-track" role="slider" aria-label="Wardrobe rail index" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" tabindex="0">
+              <div id="idx-fill"></div>
+            </div>
+            <span id="idx-total">12</span>
+          </div>
+
+          <section id="info" aria-label="Selected garment information">
+            <div id="counter-row">
+              <div id="counter" class="reveal"><span class="reveal-line" id="counter-line">01 / 12</span></div>
+              <div class="reveal"><span class="reveal-line" id="edition-tag">Atelier Automne</span></div>
+            </div>
+            <h1 id="title">
+              <span class="reveal"><span class="reveal-line" id="title-1">SMOCK</span></span>
+              <span class="reveal"><span class="reveal-line" id="title-2">Dress</span></span>
+            </h1>
+            <div id="rule" aria-hidden="true"></div>
+            <p id="desc">
+              <span class="reveal"><span class="reveal-line" id="desc-1">Brushed sage-ochre linen with hand</span></span>
+              <span class="reveal"><span class="reveal-line" id="desc-2">embroidered meadow flowers.</span></span>
+            </p>
+            <div id="specs">
+              <div class="spec-row reveal">
+                <span class="reveal-line"><span class="spec-label">MATERIAL</span><span class="spec-val" id="spec-mat">ORGANIC LINEN</span></span>
+              </div>
+              <div class="spec-row reveal">
+                <span class="reveal-line"><span class="spec-label">COLOUR</span><span class="spec-val" id="spec-col">SAGE OCHRE</span></span>
+              </div>
+              <div class="spec-row reveal">
+                <span class="reveal-line">
+                  <span class="spec-label">SIZE</span>
+                  <span id="size-pills" role="group" aria-label="Available sizes"></span>
+                </span>
+              </div>
+            </div>
+            <div class="info-actions">
+              <button type="button" id="view-details">
+                <span>VIEW DETAILS</span>
+                <svg viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M1 9L9 1M9 1H2.5M9 1V7.5" stroke="currentColor" stroke-width="1"/>
+                </svg>
+              </button>
+              <button type="button" id="save-piece" aria-pressed="false">
+                <span id="save-label">KEEP</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="pager">
+            <button type="button" class="pager-btn" id="prev-btn" aria-label="Previous garment">
+              <svg viewBox="0 0 36 12" fill="none" aria-hidden="true">
+                <path d="M35 6H2M2 6L7 1M2 6L7 11" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </button>
+            <span id="pager-counter">01 / 12</span>
+            <button type="button" class="pager-btn" id="next-btn" aria-label="Next garment">
+              <svg viewBox="0 0 36 12" fill="none" aria-hidden="true">
+                <path d="M1 6H34M34 6L29 1M34 6L29 11" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </button>
+          </div>
+
+          <aside id="detail-panel" aria-label="Garment photo details" aria-hidden="true">
+            <button type="button" id="back-btn">
+              <span>BACK TO COLLECTION</span>
+              <svg viewBox="0 0 9 9" fill="none" aria-hidden="true">
+                <path d="M1 1L8 8M8 1L1 8" stroke="currentColor" stroke-width="1"/>
+              </svg>
+            </button>
+
+            <div id="panel-head">
+              <span id="tab-title">ON HANGER</span>
+              <span id="tab-count">01 / 03</span>
+            </div>
+
+            <div id="panel-tabs" role="tablist" aria-label="Detail views">
+              <button type="button" class="panel-tab" role="tab" aria-selected="true" data-tab="0">01 / ON HANGER</button>
+              <button type="button" class="panel-tab" role="tab" aria-selected="false" data-tab="1">02 / FABRIC</button>
+              <button type="button" class="panel-tab" role="tab" aria-selected="false" data-tab="2">03 / DETAIL</button>
+            </div>
+
+            <div id="panel-box" title="Click to inspect close-up">
+              <div class="photo-layer active" data-layer="0"><div class="photo-crop"></div></div>
+              <div class="photo-layer" data-layer="1"><div class="photo-crop"></div></div>
+              <div class="photo-layer" data-layer="2"><div class="photo-crop"></div></div>
+              <span id="zoom-hint">LOUPE</span>
+            </div>
+
+            <p id="panel-caption">Hung on a warm oak hanger.</p>
+
+            <div id="panel-track" aria-hidden="true">
+              <div id="panel-thumb"></div>
+            </div>
+          </aside>
+
+          <footer id="footer">HINA · ATELIER LITTLE WARDROBE | 07</footer>
+
+          <div id="hint" aria-hidden="true">
+            <span>HOVER TO PEEK</span>
+            <svg viewBox="0 0 20 10" fill="none">
+              <path d="M1 5H19M1 5L4.5 1.5M1 5L4.5 8.5M19 5L15.5 1.5M19 5L15.5 8.5" stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <span>CLICK TO FOLLOW</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="mobile-sheet" aria-label="Garment details"></section>
+  </main>
+
+  <!-- Collection Index & Search Overlay -->
+  <div id="collection-overlay" class="atelier-overlay" role="dialog" aria-modal="true" aria-labelledby="collection-overlay-title" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-top">
+        <h2 class="overlay-title" id="collection-overlay-title">Little Wardrobe <em>Index</em></h2>
+        <button type="button" class="overlay-close" data-close-overlay>
+          <span>CLOSE</span>
+          <svg width="10" height="10" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+            <path d="M1 1L8 8M8 1L1 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </button>
+      </div>
+      <div class="search-bar-wrap">
+        <input id="search-input" type="search" placeholder="Search linen, knit, blush, pinafore..." aria-label="Search wardrobe pieces">
+        <div class="filter-row" role="group" aria-label="Category filter">
+          <button type="button" class="filter-btn active" data-filter="all">ALL (12)</button>
+          <button type="button" class="filter-btn" data-filter="dresses">DRESSES</button>
+          <button type="button" class="filter-btn" data-filter="layers">KNITS &amp; LAYERS</button>
+          <button type="button" class="filter-btn" data-filter="saved">KEPT (<span id="saved-count">0</span>)</button>
+        </div>
+      </div>
+      <div id="lookbook-grid" class="lookbook-grid"></div>
+    </div>
+  </div>
+
+  <!-- Atelier Journal / About / Accessory Overlay -->
+  <div id="atelier-overlay" class="atelier-overlay" role="dialog" aria-modal="true" aria-labelledby="atelier-overlay-title" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-top">
+        <h2 class="overlay-title" id="atelier-overlay-title">HINA <em>Atelier Notes</em></h2>
+        <button type="button" class="overlay-close" data-close-overlay>
+          <span>CLOSE</span>
+          <svg width="10" height="10" viewBox="0 0 9 9" fill="none" aria-hidden="true">
+            <path d="M1 1L8 8M8 1L1 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </button>
+      </div>
+      <div class="atelier-story">
+        <p class="story-lead" id="atelier-lead">Soft, unhurried clothes sewn in natural fibres for quiet mornings and afternoon play.</p>
+        <div class="story-cols" id="atelier-body">
+          <div class="story-block">
+            <h3>NATURAL FIBRES</h3>
+            <p>Every piece in our twelve-garment capsule is woven from organic linen, airy double-gauze muslin, or combed cotton knit, pre-washed in soft water so collars and cuffs drape comfortably from the first wear.</p>
+          </div>
+          <div class="story-block">
+            <h3>CONSTRUCTION &amp; CARE</h3>
+            <p>Hand-smocked yokes, olive-wood buttons, and brushed brass clasps are finished with French seams inside. Cold gentle wash and line dry on a wooden hanger to keep the natural texture intact.</p>
+          </div>
+          <div class="story-block">
+            <h3>UPCOMING ACCESSORIES</h3>
+            <p>Our companion linen sunbonnets, knit booties, and oak nursery hangers arrive with the winter capsule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

@@ -1,11 +1,33 @@
-<div align="center">
+# HINA — Little Wardrobe
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An interactive, zero-dependency HTML5, CSS3, and JavaScript single-page web application featuring a steep diagonal clothing rail for the children's clothing label **HINA**.
 
-  <h1>Built with AI Studio</h2>
+## Project Structure
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```text
+├── index.html        # Main entry point (HTML5)
+├── css/
+│   └── style.css     # Atelier design system & responsive layout styles
+├── js/
+│   └── app.js        # Interactive rail navigation, hover peek, detail viewer & loupe zoom
+├── assets/           # Local transparent garment PNGs, fabric macros, and lookbook images
+└── fonts/            # Cormorant Garamond and Plus Jakarta Sans WOFF2 fonts
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Running Locally
 
-</div>
+1. Install dependencies (Vite dev server for preview):
+   ```bash
+   npm install
+   ```
+2. Start the local dev server:
+   ```bash
+   npm run dev
+   ```
+
+## Deploying to GitHub Pages
+
+1. Push this repository to GitHub.
+2. In your GitHub repository settings, navigate to **Pages**.
+3. Under **Build and deployment**, select **Source** as **Deploy from a branch** (Branch: `main` / `gh-pages`, Folder: `/ (root)`).
+4. Save and GitHub Pages will publish your site instantly! All asset paths use relative `./` references for seamless compatibility with root domains and subpath repositories.
